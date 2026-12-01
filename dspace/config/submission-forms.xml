@@ -3150,7 +3150,7 @@
                     <repeatable>true</repeatable>
                     <label>Type</label>
                     <input-type value-pairs-name="common_types">dropdown</input-type>
-                    <hint>Select the type(s) of content of the work. Datasets can no longer be deposited into Deep Blue Documents. For datasets (such as observations, survey results, simulations, experimental data, etc.), use Deep Blue Data (https://deepblue.lib.umich.edu/data) instead. Add additional by clicking + Add more. (* required)</hint>
+                    <hint>Select the type(s) of content of the work. If you need to deposit a dataset (such as observations, survey results, simulations, experimental data, etc.), use &lt;a href="https://deepblue.lib.umich.edu/data" target="_blank" rel="noopener noreferrer"&gt;Deep Blue Data&lt;/a&gt; instead. Add additional types by clicking + Add more. (* required)</hint>
                     <required>Type is required</required>
                 </field>
             </row>
