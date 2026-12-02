@@ -152,7 +152,9 @@ sub DoesItHavePdfFiles
     my ( $item_id ) = @_;
 
 
-    my $statement = qq{select bitstream_id from bundle2bitstream where bundle_id in (select bundle_id from item2bundle where item_id = '$item_id') and bundle_id in ( select dspace_object_id from metadatavalue where text_value = 'ORIGINAL' and metadata_field_id= 64)};
+    # Only PDF-format bitstreams: MediaFilter silently skips other formats
+    # (e.g. "Hidden File"), so they would be reselected on every run.
+    my $statement = qq{select bb.bitstream_id from bundle2bitstream bb join bitstream b on b.uuid = bb.bitstream_id join bitstreamformatregistry f on f.bitstream_format_id = b.bitstream_format_id where f.mimetype = 'application/pdf' and bb.bundle_id in (select bundle_id from item2bundle where item_id = '$item_id') and bb.bundle_id in ( select dspace_object_id from metadatavalue where text_value = 'ORIGINAL' and metadata_field_id= 64)};
 
     my $sth = $dbhP->prepare($statement)
       or die "Couldn't prepare statement: " . $dbhP->errstr;
