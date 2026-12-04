@@ -79,7 +79,7 @@ sub SendEmail
 
     use Mail::Mailer;
     my $server = $gMailServer;
-    my $mailer = new Mail::Mailer->new('smtp', Server => $server);
+    my $mailer = Mail::Mailer->new('smtp', Server => $server);
     $mailer->open(
                   {
                    'To'       => $to,
