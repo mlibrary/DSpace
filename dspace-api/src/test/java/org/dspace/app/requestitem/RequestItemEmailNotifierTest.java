@@ -143,12 +143,13 @@ public class RequestItemEmailNotifierTest
         requestItemEmailNotifier.requestItemService = requestItemService;
 
         // Test the unit.  Template supplies the Subject: value
+        JavaMailTestTransport.reset();
         requestItemEmailNotifier.sendResponse(context, ri, null, TEST_MESSAGE);
 
         // Evaluate the test results.
 
         // Check the To: address.
-        Address[] myAddresses = JavaMailTestTransport.getAddresses();
+        Address[] myAddresses = JavaMailTestTransport.getFirstAddresses();
         assertEquals("Should have one To: address.",
                 myAddresses.length, 1);
         assertThat("To: should be an Internet address",
@@ -158,7 +159,7 @@ public class RequestItemEmailNotifierTest
                 ri.getReqEmail(), address);
 
         // Check the message body.
-        Message myMessage = JavaMailTestTransport.getMessage();
+        Message myMessage = JavaMailTestTransport.getFirstMessage();
 
         Object content = myMessage.getContent();
         assertThat("Body should be a single text bodypart",
@@ -228,12 +229,13 @@ public class RequestItemEmailNotifierTest
         requestItemEmailNotifier.requestItemService = requestItemService;
 
         // Test the unit.  Template supplies the Subject: value
+        JavaMailTestTransport.reset();
         requestItemEmailNotifier.sendResponse(context, ri, null, TEST_MESSAGE);
 
         // Evaluate the test results.
 
         // Check the To: address.
-        Address[] myAddresses = JavaMailTestTransport.getAddresses();
+        Address[] myAddresses = JavaMailTestTransport.getFirstAddresses();
         assertEquals("Should have one To: address.",
                 myAddresses.length, 1);
         assertThat("To: should be an Internet address",
@@ -243,7 +245,7 @@ public class RequestItemEmailNotifierTest
                 ri.getReqEmail(), address);
 
         // Check the message body.
-        Message myMessage = JavaMailTestTransport.getMessage();
+        Message myMessage = JavaMailTestTransport.getFirstMessage();
 
         Object content = myMessage.getContent();
         assertThat("Body should be a single text bodypart",

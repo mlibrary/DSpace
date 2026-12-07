@@ -28,6 +28,8 @@ public class JavaMailTestTransport
         extends Transport {
     private static Message msg;
     private static Address[] adrss;
+    private static Message firstMsg;
+    private static Address[] firstAdrss;
 
     public JavaMailTestTransport(Session session, URLName urlname) {
         super(session, urlname);
@@ -36,6 +38,10 @@ public class JavaMailTestTransport
     @Override
     public void sendMessage(Message aMsg, Address[] aAdrss)
             throws MessagingException {
+        if (firstMsg == null) {
+            firstMsg = aMsg;
+            firstAdrss = aAdrss;
+        }
         msg = aMsg;
         adrss = aAdrss;
     }
@@ -61,5 +67,33 @@ public class JavaMailTestTransport
      */
     public static Address[] getAddresses() {
         return adrss;
+    }
+
+    /**
+     * Forget all saved messages.
+     */
+    public static void reset() {
+        msg = null;
+        adrss = null;
+        firstMsg = null;
+        firstAdrss = null;
+    }
+
+    /**
+     * Access the first message saved since the last {@link #reset()}.
+     *
+     * @return saved message.
+     */
+    public static Message getFirstMessage() {
+        return firstMsg;
+    }
+
+    /**
+     * Access the addresses of the first message saved since the last {@link #reset()}.
+     *
+     * @return saved addresses.
+     */
+    public static Address[] getFirstAddresses() {
+        return firstAdrss;
     }
 }
