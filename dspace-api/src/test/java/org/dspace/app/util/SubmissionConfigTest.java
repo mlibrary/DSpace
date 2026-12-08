@@ -61,7 +61,6 @@ public class SubmissionConfigTest extends AbstractUnitTest {
         allConfiguredFields.add("dc.date.issued");
         allConfiguredFields.add("dc.type");
         allConfiguredFields.add("dc.identifier.isbn");
-        List<String> unboundFields = allConfiguredFields.subList(0, 3);
 
         // Get submission configuration
         SubmissionConfig submissionConfig =
@@ -81,8 +80,9 @@ public class SubmissionConfigTest extends AbstractUnitTest {
         // Book and book chapter should be allowed all 5 fields (each is bound to dc.identifier.isbn)
         assertEquals(allConfiguredFields, allowedFieldsForBook);
         assertEquals(allConfiguredFields, allowedFieldsForBookChapter);
-        // Article and type should match a subset of the fields without ISBN
-        assertEquals(unboundFields, allowedFieldsForArticle);
-        assertEquals(unboundFields, allowedFieldsForNoType);
+        // UM disabled type-bind filtering (DCInput.isAllowedFor always returns true), so every type,
+        // including none, is allowed all configured fields
+        assertEquals(allConfiguredFields, allowedFieldsForArticle);
+        assertEquals(allConfiguredFields, allowedFieldsForNoType);
     }
 }

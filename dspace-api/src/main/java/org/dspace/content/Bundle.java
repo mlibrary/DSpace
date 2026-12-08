@@ -148,8 +148,9 @@ public class Bundle extends DSpaceObject implements DSpaceObjectLegacySupport {
 
         List<Bitstream> bitstreamsNoHiddenFiles = new ArrayList<>();
 
-        String hidden_format = DSpaceServicesFactory.getInstance().getConfigurationService()
-                                                 .getProperty("hidden.format");
+        // -1 when hidden.format is not configured, so no format is treated as hidden
+        int hidden_format = DSpaceServicesFactory.getInstance().getConfigurationService()
+                                                 .getIntProperty("hidden.format", -1);
 
         String no_doi_email = DSpaceServicesFactory.getInstance().getConfigurationService()
                                                  .getProperty("nodoi.email");
@@ -181,7 +182,7 @@ public class Bundle extends DSpaceObject implements DSpaceObjectLegacySupport {
             if( (bit.getFormatId() == null) )
             { 
                bitstreamsNoHiddenFiles.add(bit); 
-            }else if (bit.getFormatId() != Integer.valueOf(hidden_format) ) 
+            }else if (bit.getFormatId().intValue() != hidden_format) 
             {
                 bitstreamsNoHiddenFiles.add(bit); 
             }

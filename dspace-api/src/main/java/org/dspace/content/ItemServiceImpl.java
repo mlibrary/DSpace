@@ -691,8 +691,11 @@ public class ItemServiceImpl extends DSpaceObjectServiceImpl<Item> implements It
         // Find out the item's bitnames
         List<String> bitnames = item.getFiles("ORIGINAL");
         for (String bitname : bitnames) {
-            addMetadata(context, item, MetadataSchemaEnum.DC.getName(), "description", "filename", "en", bitname);
-        } 
+            // Bitstreams may have no name; addMetadata ignores null values and returns nothing
+            if (bitname != null) {
+                addMetadata(context, item, MetadataSchemaEnum.DC.getName(), "description", "filename", "en", bitname);
+            }
+        }
 
 
         // Update item in DB

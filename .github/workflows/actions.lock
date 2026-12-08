@@ -3,27 +3,7 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/build-backend-image.yml':
-        - 'actions/checkout@v6.0.2'
-        - 'docker/build-push-action@v7.1.0'
-        - 'docker/login-action@v4.1.0'
-        - 'docker/setup-buildx-action@v4.0.0'
-    '.github/workflows/build-db-image.yml':
-        - 'actions/checkout@v6.0.2'
-        - 'docker/build-push-action@v7.1.0'
-        - 'docker/login-action@v4.1.0'
-        - 'docker/setup-buildx-action@v4.0.0'
-    '.github/workflows/build-dependencies-image.yml':
-        - 'actions/checkout@v6.0.2'
-        - 'docker/build-push-action@v7.1.0'
-        - 'docker/login-action@v4.1.0'
-        - 'docker/setup-buildx-action@v4.0.0'
-    '.github/workflows/build-express-image.yml':
-        - 'actions/checkout@v6.0.2'
-        - 'docker/build-push-action@v7.1.0'
-        - 'docker/login-action@v4.1.0'
-        - 'docker/setup-buildx-action@v4.0.0'
-    '.github/workflows/build-solr-image.yml':
+    '.github/workflows/build-images.yml':
         - 'actions/checkout@v6.0.2'
         - 'docker/build-push-action@v7.1.0'
         - 'docker/login-action@v4.1.0'
@@ -38,28 +18,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v5.7.0'
         - 'github/codeql-action@v4.39.5'
-    '.github/workflows/docker.yml':
-        - 'actions/checkout@v3.7.0'
-        - 'docker/build-push-action@v3.3.1'
-        - 'docker/login-action@v2.2.0'
-        - 'docker/metadata-action@v4.6.0'
-        - 'docker/setup-buildx-action@v2.10.0'
-        - 'docker/setup-qemu-action@v2.2.0'
-    '.github/workflows/issue_opened.yml':
-        - 'actions/add-to-project@v0.5.0'
-    '.github/workflows/label_merge_conflicts.yml':
-        - 'prince-chrismc/label-merge-conflicts-action@v3.0.4'
 dependencies:
-    'actions/add-to-project@v0.5.0':
-        ref: 'v0.5.0'
-        commit: 'sha1-31b3f3ccdc584546fc445612dec3f38ff5edb41c'
-        owner_id: 44036562
-        repo_id: 454132203
-    'actions/checkout@v3.7.0':
-        ref: 'v3.7.0'
-        commit: 'sha1-a37ce9120846195fa4ece8f58b268e6043cb2f26'
-        owner_id: 44036562
-        repo_id: 197814629
     'actions/checkout@v6.0.2':
         ref: 'v6.0.2'
         commit: 'sha1-de0fac2e4500dabe0009e67214ff5f5447ce83dd'
@@ -85,56 +44,26 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'docker/build-push-action@v3.3.1':
-        ref: 'v3.3.1'
-        commit: 'sha1-1104d471370f9806843c095c1db02b5a90c5f8b6'
-        owner_id: 5429470
-        repo_id: 241092383
     'docker/build-push-action@v7.1.0':
         ref: 'v7.1.0'
         commit: 'sha1-bcafcacb16a39f128d818304e6c9c0c18556b85f'
         owner_id: 5429470
         repo_id: 241092383
-    'docker/login-action@v2.2.0':
-        ref: 'v2.2.0'
-        commit: 'sha1-465a07811f14bebb1938fbed4728c6a1ff8901fc'
-        owner_id: 5429470
-        repo_id: 287743349
     'docker/login-action@v4.1.0':
         ref: 'v4.1.0'
         commit: 'sha1-4907a6ddec9925e35a0a9e82d7399ccc52663121'
         owner_id: 5429470
         repo_id: 287743349
-    'docker/metadata-action@v4.6.0':
-        ref: 'v4.6.0'
-        commit: 'sha1-818d4b7b91585d195f67373fd9cb0332e31a7175'
-        owner_id: 5429470
-        repo_id: 306769011
-    'docker/setup-buildx-action@v2.10.0':
-        ref: 'v2.10.0'
-        commit: 'sha1-885d1462b80bc1c1c7f0b00334ad271f09369c55'
-        owner_id: 5429470
-        repo_id: 288485773
     'docker/setup-buildx-action@v4.0.0':
         ref: 'v4.0.0'
         commit: 'sha1-4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd'
         owner_id: 5429470
         repo_id: 288485773
-    'docker/setup-qemu-action@v2.2.0':
-        ref: 'v2.2.0'
-        commit: 'sha1-2b82ce82d56a2a04d2637cd93a637ae1b359c0a7'
-        owner_id: 5429470
-        repo_id: 288487894
     'github/codeql-action@v4.39.5':
         ref: 'v4.39.5'
         commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
-    'prince-chrismc/label-merge-conflicts-action@v3.0.4':
-        ref: 'v3.0.4'
-        commit: 'sha1-21e6705eaa6aab66e4e486279389c8e3e4c465b7'
-        owner_id: 16867443
-        repo_id: 340945705
     'wandalen/wretry.action@v3.8.0':
         ref: 'v3.8.0'
         commit: 'sha1-e68c23e6309f2871ca8ae4763e7629b9c258e1ea'

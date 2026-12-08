@@ -166,6 +166,9 @@
                         <exclude>src/test/data/**</exclude>
                         <!-- Ignore license header requirements on Flyway upgrade scripts -->
                         <exclude>src/main/resources/org/dspace/storage/rdbms/flywayupgrade/**</exclude>
+                        <!-- Third-party (University of Edinburgh) licensed sources -->
+                        <exclude>src/main/java/org/dspace/administer/ReleaseRestricted.java</exclude>
+                        <exclude>src/main/java/org/dspace/app/util/Restrict.java</exclude>
                     </excludes>
                 </configuration>
             </plugin>

@@ -406,7 +406,8 @@ public abstract class DSpaceObjectServiceImpl<T extends DSpaceObject> implements
                 // UM Change to write provenance for a metadata remove change.
                 if (dso.getType() == Constants.ITEM) {
                   EPerson e = context.getCurrentUser();
-                  String userName = e.getFullName();
+                  // reload to avoid LazyInitializationException on a detached EPerson
+                  String userName = e == null ? "unknown" : context.reloadEntity(e).getFullName();
                   Date date = new Date();  
                   String timestamp = date.toString();
 

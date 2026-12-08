@@ -2563,7 +2563,7 @@ public class CommunityRestRepositoryIT extends AbstractControllerIntegrationTest
     public void findAllSearchTopEmbeddedPaginationTest() throws Exception {
         context.turnOffAuthorisationSystem();
         parentCommunity = CommunityBuilder.createCommunity(context)
-                                          .withName("Parent Community")
+                                          .withName("Parent Community 3")
                                           .withLogo("ThisIsSomeDummyText")
                                           .build();
 
