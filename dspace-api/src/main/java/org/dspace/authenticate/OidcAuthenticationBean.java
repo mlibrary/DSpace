@@ -222,12 +222,12 @@ public class OidcAuthenticationBean implements AuthenticationMethod {
 
        String ips = DSpaceServicesFactory.getInstance().getConfigurationService()
                                                  .getProperty("ip.umIPs");
-       final String[] umIPs = ips.split("\\|");
-
-        if ( addr == null )
+        if ( addr == null || ips == null )
         {
             return false;
         }
+
+       final String[] umIPs = ips.split("\\|");
 
         for (int i = 0; i < umIPs.length; i++)
         {
@@ -273,6 +273,10 @@ public class OidcAuthenticationBean implements AuthenticationMethod {
         String ips2 = DSpaceServicesFactory.getInstance().getConfigurationService()
                                                      .getProperty("ip.bioIPsRange2");
 
+        if (ips1 == null || ips2 == null) {
+            return false;
+        }
+
         final String[] bioIPsRange1 = ips1.split("\\|");
         final String[] bioIPsRange2 = ips2.split("\\|");       
 
@@ -290,12 +294,12 @@ public class OidcAuthenticationBean implements AuthenticationMethod {
        String ips = DSpaceServicesFactory.getInstance().getConfigurationService()
                                                   .getProperty("ip.BentleyOnlyIPs");
 
-       final String[] BentleyOnlyIPs = ips.split("\\|");
-
-        if ( addr == null )
+        if ( addr == null || ips == null )
         {
             return false;
         }
+
+       final String[] BentleyOnlyIPs = ips.split("\\|");
 
         int count = 0;
         for (int i = 0; i < BentleyOnlyIPs.length; i++)
