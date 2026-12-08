@@ -357,6 +357,7 @@
                 <ref bean="searchFilterPeerReviewed" />
                 <ref bean="searchFilterTypeAll" />
                 <ref bean="searchFilterIdentifierSource" />                
+                <ref bean="searchFilterSubject" />
                 <ref bean="searchFilterSubjectTop" />
                 <ref bean="searchFilterSubjectSecond" />                   
                 <ref bean="searchFilterIssued" />
@@ -2612,6 +2613,19 @@
         <property name="sortOrderFilterPage" value="COUNT"/>
 
 
+    </bean>
+
+    <bean id="searchFilterSubject" class="org.dspace.discovery.configuration.HierarchicalSidebarFacetConfiguration">
+        <property name="indexFieldName" value="subject"/>
+        <property name="metadataFields">
+            <list>
+                <value>dc.subject.*</value>
+            </list>
+        </property>
+        <property name="facetLimit" value="5"/>
+        <property name="sortOrderSidebar" value="COUNT"/>
+        <property name="sortOrderFilterPage" value="COUNT"/>
+        <property name="splitter" value="::"/>
     </bean>
 
     <bean id="searchFilterSubjectTop" class="org.dspace.discovery.configuration.HierarchicalSidebarFacetConfiguration">
