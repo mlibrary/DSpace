@@ -111,12 +111,18 @@ jobs:
     # Only run on mlibrary/DSpace: forks do not have the CODECOV_TOKEN secret
     if: github.repository == 'mlibrary/DSpace'
     runs-on: ubuntu-latest
+    # Secrets cannot be used in 'if' conditions, so expose whether the token exists via env.
+    # Steps below are skipped (job stays green) until the CODECOV_TOKEN secret is added.
+    env:
+      HAS_CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN != '' }}
     steps:
       - name: Checkout
+        if: env.HAS_CODECOV_TOKEN == 'true'
         uses: actions/checkout@v7.0.1
 
       # Download artifacts from previous 'tests' job
       - name: Download coverage artifacts
+        if: env.HAS_CODECOV_TOKEN == 'true'
         uses: actions/download-artifact@v8.0.2
 
       # Now attempt upload to Codecov using its action.
@@ -125,6 +131,7 @@ jobs:
       # Retry action: https://github.com/marketplace/actions/retry-action
       # Codecov action: https://github.com/codecov/codecov-action
       - name: Upload coverage to Codecov.io
+        if: env.HAS_CODECOV_TOKEN == 'true'
         uses: Wandalen/wretry.action@v3.8.0
         with:
           action: codecov/codecov-action@v4
