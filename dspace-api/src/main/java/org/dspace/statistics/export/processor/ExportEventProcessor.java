@@ -118,6 +118,9 @@ public abstract class ExportEventProcessor {
         //This change was done so that they could get legit ip addresses.
         //String clientIP = request.getRemoteAddr();
         String clientIP = request.getHeader("X-Forwarded-For");
+        if (clientIP == null) {
+            clientIP = request.getRemoteAddr();
+        }
 
         if (configurationService.getBooleanProperty("useProxies", false) && request
                 .getHeader("X-Forwarded-For") != null) {
