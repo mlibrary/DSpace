@@ -444,6 +444,9 @@
                         <exclude>**/.gitignore</exclude>
                         <exclude>**/*.cfg</exclude>
                         <exclude>**/*.conf</exclude>
+                        <!-- Third-party (University of Edinburgh) licensed sources -->
+                        <exclude>**/org/dspace/administer/ReleaseRestricted.java</exclude>
+                        <exclude>**/org/dspace/app/util/Restrict.java</exclude>
                     </excludes>
                     <mapping>
                         <!-- Custom DSpace file extensions which are not recognized by license-maven-plugin:
