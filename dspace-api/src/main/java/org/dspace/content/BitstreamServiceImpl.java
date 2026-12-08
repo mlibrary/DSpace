@@ -303,7 +303,10 @@ public class BitstreamServiceImpl extends DSpaceObjectServiceImpl<Bitstream> imp
             bundle.removeBitstream(bitstream);
             if ( bundle.getName().equals("ORIGINAL") )
             {
-                item = bundle.getItems().get(0);   
+                List<Item> bundleItems = bundle.getItems();
+                if (!bundleItems.isEmpty()) {
+                    item = bundleItems.get(0);
+                }
             }
         }
 
@@ -326,7 +329,7 @@ public class BitstreamServiceImpl extends DSpaceObjectServiceImpl<Bitstream> imp
             String bit_uuid =  bitstream.getID().toString();
 
             EPerson e = context.getCurrentUser();
-            String userName = e.getFullName();
+            String userName = e != null ? e.getFullName() : "system";
             Date date = new Date();
             String timestamp = date.toString();
 
