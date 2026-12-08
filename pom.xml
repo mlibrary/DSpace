@@ -17,6 +17,8 @@
     </organization>
 
     <properties>
+        <!-- Set to false to report (but not fail on) Checkstyle violations -->
+        <checkstyle.failOnViolation>true</checkstyle.failOnViolation>
         <!--=== GENERAL / DSPACE-API DEPENDENCIES ===-->
         <java.version>11</java.version>
         <spring.version>5.3.27</spring.version>
@@ -276,7 +278,7 @@
                         <configLocation>${root.basedir}/checkstyle.xml</configLocation>
                         <encoding>${project.build.sourceEncoding}</encoding>
                         <logViolationsToConsole>true</logViolationsToConsole>
-                        <failOnViolation>true</failOnViolation>
+                        <failOnViolation>${checkstyle.failOnViolation}</failOnViolation>
                         <!-- Enable checks on all test source files -->
                         <includeTestSourceDirectory>true</includeTestSourceDirectory>
                         <!-- Define our suppressions file location, and the key used to pass it to checkstyle.xml-->
