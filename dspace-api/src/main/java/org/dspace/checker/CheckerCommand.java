@@ -123,6 +123,8 @@ public final class CheckerCommand {
         Bitstream bitstream = dispatcher.next();
 
         while (bitstream != null) {
+            // Entities handed out before a previous commit (e.g. by IteratorDispatcher) are detached
+            bitstream = context.reloadEntity(bitstream);
             LOG.debug("Processing bitstream id = " + bitstream.getID());
             MostRecentChecksum info = checkBitstream(bitstream);
 
@@ -131,10 +133,10 @@ public final class CheckerCommand {
                 collector.collect(context, info);
             }
 
-            // Commit per bitstream so the DB connection is not held in one long-lived
-            // transaction (which can be dropped by the server/proxy/pool when idle).
-            context.commit();
+            // Evict while still attached, then commit so the DB connection is not held in one
+            // long-lived transaction (which can be dropped by the server/proxy/pool when idle).
             context.uncacheEntity(bitstream);
+            context.commit();
             bitstream = dispatcher.next();
         }
     }
