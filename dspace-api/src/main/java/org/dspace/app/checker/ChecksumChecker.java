@@ -215,7 +215,12 @@ public final class ChecksumChecker {
             context = null;
         } finally {
             if (context != null) {
-                context.abort();
+                try {
+                    context.abort();
+                } catch (RuntimeException e) {
+                    // Don't let a failed rollback (e.g. closed connection) mask the original error
+                    LOG.error("Unable to abort context after failure", e);
+                }
             }
         }
     }
