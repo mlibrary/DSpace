@@ -131,6 +131,9 @@ public final class CheckerCommand {
                 collector.collect(context, info);
             }
 
+            // Commit per bitstream so the DB connection is not held in one long-lived
+            // transaction (which can be dropped by the server/proxy/pool when idle).
+            context.commit();
             context.uncacheEntity(bitstream);
             bitstream = dispatcher.next();
         }
